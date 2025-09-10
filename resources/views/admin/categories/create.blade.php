@@ -1,0 +1,47 @@
+@extends('admin.initials.index')
+
+@section('title', 'Setting')
+
+@section('content')
+
+  <div class="max-w-4xl mx-auto py-6">
+
+        @if (session('success'))
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                <strong class="font-bold">Success!</strong>
+                <span class="block sm:inline">{{ session('success') }}</span>
+            </div>
+        @endif
+
+            <!-- Blog Post Form -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    Create Category
+                </h2>
+
+                <form class="space-y-5" method="POST" action="{{ route('admin.categories.store') }}">
+                    @csrf
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <input type="text" id="name" name="name" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" 
+                               placeholder="Enter category name">
+                               @error('name')
+                                   <div class="text-red-500 text-sm">{{ $message }}</div>
+                               @enderror
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button type="submit" 
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            Create Category
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+@endsection
